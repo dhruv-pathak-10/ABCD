@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bubu ❤️</title>
+    
+    <!-- Using Tailwind CSS for beautiful styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for that cute, romantic look -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti for the celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* --- Custom Styles & Animations --- */
+        body {
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+            background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
+        }
+
+        .font-handwriting {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s ease;
+        }
+
+        /* Heart Background Animation */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+            z-index: -1;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Pulse animation for the YES button */
+        .pulse-heart {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+
+        /* Smooth movement for the NO button */
+        #noBtn {
+            transition: all 0.2s ease-out; /* Makes the "run away" smooth */
+        }
+        
+        .hidden-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .visible-content {
+            display: flex;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center relative bg-pink-100">
+
+    <!-- Container for floating hearts background -->
+    <div id="hearts-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- MAIN PROPOSAL CARD -->
+    <div id="proposal-card" class="glass-card p-8 md:p-12 max-w-2xl w-[90%] text-center relative z-10">
+        
+        <h1 class="text-4xl md:text-6xl text-rose-600 font-handwriting mb-6 drop-shadow-sm">
+            My Dearest Bubu... 🥹❤️
+        </h1>
+
+        <div class="text-gray-700 text-lg md:text-xl leading-relaxed space-y-4 mb-8">
+            <p>
+                From the moment you walked into my life, you made my world brighter 🌍✨
+            </p>
+            <p>
+                You are my safe place, my comfort, and my home. Every laugh, every hug, and every little moment with you feels like magic. 🏡💖
+            </p>
+            <p>
+                Valentine’s Day just wouldn't make sense without my other half. You are my forever. ♾️❤️
+            </p>
+            <p class="font-bold text-rose-500 mt-4 text-2xl">
+                So, I have a question...
+            </p>
+        </div>
+
+        <h2 class="text-3xl md:text-5xl font-cursive text-rose-600 mb-10">
+            Will you be my Valentine? 💘🥰
+        </h2>
+
+        <!-- BUTTONS AREA -->
+        <div class="flex flex-col md:flex-row justify-center items-center gap-6 relative h-20">
+            
+            <!-- YES BUTTON -->
+            <button id="yesBtn" onclick="acceptProposal()" 
+                class="pulse-heart bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transform transition hover:scale-110 z-20">
+                YES 💖
+            </button>
+
+            <!-- NO BUTTON (The Runner) -->
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" 
+                class="bg-gray-300 text-gray-600 font-bold py-3 px-8 rounded-full text-xl shadow-md cursor-pointer absolute md:static">
+                NO 🙈
+            </button>
+        </div>
+    </div>
+
+    <!-- SUCCESS CELEBRATION SCREEN (Hidden initially) -->
+    <div id="success-screen" class="hidden-content absolute inset-0 flex-col items-center justify-center bg-white/90 z-50 text-center">
+        
+        <div class="animate-bounce mb-6">
+            <span class="text-8xl">🐻❤️🐰</span>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-handwriting text-rose-500 mb-6 drop-shadow-md">
+            YAYYYYY!! 🎉💞
+        </h1>
+        
+        <p class="text-2xl md:text-3xl font-cursive text-gray-700 max-w-xl px-4">
+            I knew it! (Mostly because I didn't give you a choice 😜)
+        </p>
+        
+        <div class="mt-8 space-y-4 text-xl text-rose-600 font-bold">
+            <p>I can’t wait to spend Valentine’s Day with you, Bubu! 💐💘</p>
+            <p>You’re my forever ♾️❤️</p>
+        </div>
+
+        <button onclick="location.reload()" class="mt-12 text-gray-400 text-sm hover:text-rose-400 underline">
+            Replay the moment ✨
+        </button>
+    </div>
+
+    <script>
+        /* --- LOGIC FOR THE GAME --- */
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalCard = document.getElementById('proposal-card');
+        const successScreen = document.getElementById('success-screen');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        // 1. The "Runaway" Logic for the No Button
+        function moveButton() {
+            // Get the viewport dimensions
+            const containerRect = proposalCard.getBoundingClientRect();
+            
+            // Calculate random positions
+            // We want it to move significantly but stay somewhat visible initially, then go wild
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.random() * maxWidth;
+            const randomY = Math.random() * maxHeight;
+
+            // Apply new position
+            noBtn.style.position = 'fixed'; // Change to fixed to escape the flow
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Change text randomly to be playful
+            const phrases = ["Nice try! 😜", "Nope! 🏃💨", "Can't catch me!", "Try 'YES' instead! 💕", "Missed me! 🙈"];
+            noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+        }
+
+        // 2. The "Accept" Logic
+        function acceptProposal() {
+            // Hide the question card
+            proposalCard.style.display = 'none';
+            
+            // Show the success screen
+            successScreen.style.display = 'flex';
+            
+            // Allow a brief moment for display:block to apply, then fade in
+            setTimeout(() => {
+                successScreen.style.opacity = '1';
+            }, 10);
+
+            // Trigger the Confetti Explosion!
+            triggerConfetti();
+        }
+
+        // 3. Confetti Animation Configuration
+        function triggerConfetti() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            function randomInOut(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                
+                // Since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInOut(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInOut(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // 4. Background Floating Hearts Generator
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerText = ['❤️', '💖', '💘', '🌸', '🥰', '✨'][Math.floor(Math.random() * 6)];
+            
+            // Random styling
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4s to 7s
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px'; // 20px to 40px
+            
+            heartsContainer.appendChild(heart);
+
+            // Remove heart after animation finishes to keep DOM clean
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create a new heart every 300ms
+        setInterval(createFloatingHeart, 300);
+
+    </script>
+</body>
+</html>
